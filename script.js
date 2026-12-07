@@ -2,6 +2,22 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // =========================
+    // EMAILJS CONFIGURATION
+    // =========================
+
+    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+
+    const ORDER_TEMPLATE_ID = "YOUR_ORDER_TEMPLATE_ID";
+    const CONTACT_TEMPLATE_ID = "YOUR_CONTACT_TEMPLATE_ID";
+
+    // Initialize EmailJS
+    emailjs.init({
+        publicKey: EMAILJS_PUBLIC_KEY
+    });
+
+
+    // =========================
     // LIGHT AND DARK MODE
     // =========================
 
@@ -19,7 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const isDark = document.body.classList.contains("dark-mode");
 
         themeToggle.textContent = isDark ? "☀️" : "🌙";
-        themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+        themeToggle.title = isDark
+            ? "Switch to light mode"
+            : "Switch to dark mode";
     }
 
     updateThemeButton();
@@ -85,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let visibleCount = 0;
 
         document.querySelectorAll(".product-card").forEach(card => {
-            const name = card.dataset.name.toLowerCase();
+            const name = (card.dataset.name || "").toLowerCase();
             const category = card.dataset.category;
 
             const matchesSearch = name.includes(searchTerm);
@@ -139,8 +157,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const orderForm = document.getElementById("orderForm");
 
     if (orderForm) {
-        orderForm.addEventListener("submit", event => {
+        orderForm.addEventListener("submit", async event => {
             event.preventDefault();
+
+            const submitButton = orderForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            const status = document.getElementById("orderMessage");
 
             const name = document.getElementById("customerName").value.trim();
             const email = document.getElementById("customerEmail").value.trim();
@@ -152,26 +176,54 @@ document.addEventListener("DOMContentLoaded", () => {
             const details = document.getElementById("customDetails").value;
             const delivery = document.getElementById("delivery").value;
 
-            const subject = encodeURIComponent("Wrapture Order Inquiry");
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Sending...";
+            }
 
-            const body = encodeURIComponent(
-                `ORDER INQUIRY\n\n` +
-                `Name: ${name}\n` +
-                `Email: ${email}\n` +
-                `Phone: ${phone}\n` +
-                `Occasion: ${occasion}\n` +
-                `Gift: ${gift || "Not specified"}\n` +
-                `Quantity: ${quantity}\n` +
-                `Preferred Date: ${date || "Not specified"}\n` +
-                `Pickup or Delivery: ${delivery || "Not specified"}\n\n` +
-                `Customization Details:\n${details || "None"}`
-            );
+            if (status) {
+                status.textContent = "Sending your order...";
+            }
 
-            document.getElementById("orderMessage").textContent =
-                "Opening your email application to send your inquiry...";
+            try {
+                await emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    ORDER_TEMPLATE_ID,
+                    {
+                        to_email: "cabaneladale01@gmail.com",
+                        customer_name: name,
+                        customer_email: email,
+                        phone: phone,
+                        occasion: occasion,
+                        gift: gift || "Not specified",
+                        quantity: quantity,
+                        date: date || "Not specified",
+                        delivery: delivery || "Not specified",
+                        message: details || "None"
+                    }
+                );
 
-            window.location.href =
-                `mailto:cabaneladale01@gmail.com?subject=${subject}&body=${body}`;
+                if (status) {
+                    status.textContent =
+                        "Your order inquiry was sent successfully!";
+                }
+
+                orderForm.reset();
+
+            } catch (error) {
+                console.error("Order email error:", error);
+
+                if (status) {
+                    status.textContent =
+                        "Unable to send your order. Please try again.";
+                }
+
+            } finally {
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Submit Order";
+                }
+            }
         });
     }
 
@@ -183,29 +235,63 @@ document.addEventListener("DOMContentLoaded", () => {
     const contactForm = document.getElementById("contactForm");
 
     if (contactForm) {
-        contactForm.addEventListener("submit", event => {
+        contactForm.addEventListener("submit", async event => {
             event.preventDefault();
+
+            const submitButton = contactForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            const status = document.getElementById("contactMessage");
 
             const name = document.getElementById("contactName").value.trim();
             const email = document.getElementById("contactEmail").value.trim();
             const subjectText = document.getElementById("contactSubject").value.trim();
             const message = document.getElementById("contactText").value.trim();
 
-            const subject = encodeURIComponent(
-                "Website Message: " + subjectText
-            );
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Sending...";
+            }
 
-            const body = encodeURIComponent(
-                `Name: ${name}\n` +
-                `Email: ${email}\n\n` +
-                `Message:\n${message}`
-            );
+            if (status) {
+                status.textContent = "Sending your message...";
+            }
 
-            document.getElementById("contactMessage").textContent =
-                "Opening your email application...";
+            try {
+                await emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    CONTACT_TEMPLATE_ID,
+                    {
+                        to_email: "cabaneladale01@gmail.com",
+                        customer_name: name,
+                        customer_email: email,
+                        subject: subjectText,
+                        message: message
+                    }
+                );
 
-            window.location.href =
-                `mailto:cabaneladale01@gmail.com?subject=${subject}&body=${body}`;
+                if (status) {
+                    status.textContent =
+                        "Your message was sent successfully!";
+                }
+
+                contactForm.reset();
+
+            } catch (error) {
+                console.error("Contact email error:", error);
+
+                if (status) {
+                    status.textContent =
+                        "Unable to send your message. Please try again.";
+                }
+
+            } finally {
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Send Message";
+                }
+            }
         });
     }
 
