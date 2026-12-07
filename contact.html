@@ -1,1 +1,167 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrapture | Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="images/wrapture-w.png" alt="W">
+        <span>rapture</span>
+    </a>
+
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop & Order</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+        <a href="shop.html" class="btn nav-order">Order Now</a>
+        <button id="menuToggle" class="menu-toggle">☰</button>
+    </div>
+</header>
+
+<main>
+
+    <section class="page-banner">
+        <span class="eyebrow">WE'D LOVE TO HEAR FROM YOU</span>
+        <h1>Let's Get in Touch.</h1>
+        <p>Questions, custom requests, or gift ideas? Send us a message.</p>
+    </section>
+
+    <section class="section contact-layout">
+
+        <div class="contact-details">
+            <span class="eyebrow">CONTACT INFORMATION</span>
+            <h2>We're Here to Help.</h2>
+            <p>
+                Have a question about an order or want to create a customized
+                gift? Reach out to us through any of the details below.
+            </p>
+
+            <div class="contact-card">
+                <span class="contact-icon">◎</span>
+                <div>
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/wraptureph/"
+                       target="_blank" rel="noopener">@wraptureph</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">✉</span>
+                <div>
+                    <h3>Email</h3>
+                    <a href="mailto:wrapturegiftbox@gmail.com">
+                        wrapturegiftbox@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">☎</span>
+                <div>
+                    <h3>Phone</h3>
+                    <a href="tel:+639153628406">+63 915 362 8406</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">⌖</span>
+                <div>
+                    <h3>Pickup Location</h3>
+                    <p>Pio Del Pilar, Makati City</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-container">
+            <span class="eyebrow">SEND US A MESSAGE</span>
+            <h2>How Can We Help?</h2>
+            <p>Fill out the form and tell us what you need.</p>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="contactName">Your Name *</label>
+                    <input id="contactName" type="text"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactEmail">Email Address *</label>
+                    <input id="contactEmail" type="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactSubject">Subject *</label>
+                    <input id="contactSubject" type="text"
+                           placeholder="What is your message about?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactText">Message *</label>
+                    <textarea id="contactText"
+                              placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Send Message →</button>
+                <p id="contactMessage" class="form-message" role="status"></p>
+            </form>
+        </div>
+
+    </section>
+
+    <section class="faq-section">
+        <div class="section-heading">
+            <span class="eyebrow">NEED MORE INFORMATION?</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Some helpful information before placing your order.</p>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-card">
+                <summary>Can I customize my gift box?</summary>
+                <p>Yes! Send us your preferred theme, colors, and gift ideas so we can discuss your request.</p>
+            </details>
+
+            <details class="faq-card">
+                <summary>Are your gift boxes made to order?</summary>
+                <p>Wrapture offers made-to-order gift boxes. Contact us to discuss your preferred order details.</p>
+            </details>
+
+            <details class="faq-card">
+                <summary>Where can I pick up my order?</summary>
+                <p>Pickup is available in Pio Del Pilar, Makati City. Please confirm pickup arrangements with us.</p>
+            </details>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo footer-logo">
+        <img src="images/wrapture-w.png" alt="W">
+        <span>rapture</span>
+    </a>
+    <p>Making gifting easy, one gift at a time.</p>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop & Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/wraptureph/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <small>© <span class="year"></span> Wrapture Giftshop. All rights reserved.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
