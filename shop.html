@@ -1,1 +1,219 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrapture | Shop & Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="images/wrapture-w.png" alt="W">
+        <span>rapture</span>
+    </a>
+
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop & Order</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+        <a href="#order" class="btn nav-order">Order Now</a>
+        <button id="menuToggle" class="menu-toggle">☰</button>
+    </div>
+</header>
+
+<main>
+
+    <section class="page-banner">
+        <span class="eyebrow">FIND SOMETHING THOUGHTFUL</span>
+        <h1>Our Gift Collection</h1>
+        <p>Explore our gift ideas or tell us what you'd like to customize.</p>
+    </section>
+
+    <section class="section">
+        <div class="shop-tools">
+            <input type="search" id="productSearch" placeholder="Search gift ideas...">
+            <select id="categoryFilter">
+                <option value="all">All Occasions</option>
+                <option value="birthday">Birthday</option>
+                <option value="anniversary">Anniversary</option>
+                <option value="corporate">Corporate</option>
+                <option value="special">Special Occasions</option>
+            </select>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+
+            <article class="product-card" data-category="birthday" data-name="birthday gift box">
+                <div class="product-image image-placeholder">BIRTHDAY GIFT PHOTO</div>
+                <div class="product-info">
+                    <span class="product-category">BIRTHDAY</span>
+                    <h3>[Birthday Gift Box]</h3>
+                    <p>[Add your product description here.]</p>
+                    <a href="#order" class="btn inquire-button" data-product="Birthday Gift Box">Inquire About This</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="anniversary" data-name="anniversary gift box">
+                <div class="product-image image-placeholder">ANNIVERSARY GIFT PHOTO</div>
+                <div class="product-info">
+                    <span class="product-category">ANNIVERSARY</span>
+                    <h3>[Anniversary Gift Box]</h3>
+                    <p>[Add your product description here.]</p>
+                    <a href="#order" class="btn inquire-button" data-product="Anniversary Gift Box">Inquire About This</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="corporate" data-name="corporate gift box">
+                <div class="product-image image-placeholder">CORPORATE GIFT PHOTO</div>
+                <div class="product-info">
+                    <span class="product-category">CORPORATE</span>
+                    <h3>[Corporate Gift Box]</h3>
+                    <p>[Add your product description here.]</p>
+                    <a href="#order" class="btn inquire-button" data-product="Corporate Gift Box">Inquire About This</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="special" data-name="personalized gift">
+                <div class="product-image image-placeholder">PERSONALIZED GIFT PHOTO</div>
+                <div class="product-info">
+                    <span class="product-category">PERSONALIZED</span>
+                    <h3>[Personalized Item]</h3>
+                    <p>[Add your product description here.]</p>
+                    <a href="#order" class="btn inquire-button" data-product="Personalized Item">Inquire About This</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="special" data-name="special occasion gift">
+                <div class="product-image image-placeholder">SPECIAL OCCASION PHOTO</div>
+                <div class="product-info">
+                    <span class="product-category">SPECIAL OCCASION</span>
+                    <h3>[Special Occasion Gift]</h3>
+                    <p>[Add your product description here.]</p>
+                    <a href="#order" class="btn inquire-button" data-product="Special Occasion Gift">Inquire About This</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="special" data-name="custom gift box">
+                <div class="product-image image-placeholder">CUSTOM GIFT PHOTO</div>
+                <div class="product-info">
+                    <span class="product-category">CUSTOMIZED</span>
+                    <h3>[Custom Gift Box]</h3>
+                    <p>[Add your product description here.]</p>
+                    <a href="#order" class="btn inquire-button" data-product="Custom Gift Box">Inquire About This</a>
+                </div>
+            </article>
+
+        </div>
+
+        <p id="noProducts" class="empty-message" hidden>No matching gifts found.</p>
+    </section>
+
+    <section class="order-section" id="order">
+        <div class="section-heading">
+            <span class="eyebrow">LET'S CREATE YOUR GIFT</span>
+            <h2>Place an Order Inquiry</h2>
+            <p>Tell us what you're looking for. We'll get in touch to discuss the details.</p>
+        </div>
+
+        <div class="order-form-container">
+            <form id="orderForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="customerName">First Name *</label>
+                        <input id="customerName" name="name" type="text"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address *</label>
+                        <input id="customerEmail" name="email" type="email"
+                               placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Contact Number *</label>
+                        <input id="customerPhone" name="phone" type="tel"
+                               placeholder="Enter your contact number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occasion">Occasion *</label>
+                        <select id="occasion" name="occasion" required>
+                            <option value="">Choose an occasion</option>
+                            <option>Birthday</option>
+                            <option>Anniversary</option>
+                            <option>Corporate</option>
+                            <option>Special Occasion</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="selectedGift">Gift or Product Interested In</label>
+                        <input id="selectedGift" name="gift"
+                               placeholder="Enter a gift name or describe your idea">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input id="quantity" name="quantity" type="number"
+                               min="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredDate">Preferred Date</label>
+                        <input id="preferredDate" name="date" type="date">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="customDetails">Customization Details</label>
+                        <textarea id="customDetails" name="details"
+                                  placeholder="Describe your preferred colors, items, theme, budget, or other details..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="delivery">Pickup or Delivery</label>
+                        <select id="delivery" name="delivery">
+                            <option value="">Choose your preference</option>
+                            <option>Pickup</option>
+                            <option>Delivery</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn">Send Order Inquiry →</button>
+                <p id="orderMessage" class="form-message" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo footer-logo">
+        <img src="images/wrapture-w.png" alt="W">
+        <span>rapture</span>
+    </a>
+    <p>Making gifting easy, one gift at a time.</p>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop & Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/wraptureph/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <small>© <span class="year"></span> Wrapture Giftshop. All rights reserved.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
