@@ -5,11 +5,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // EMAILJS CONFIGURATION
     // =========================
 
-    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
-    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+    const EMAILJS_PUBLIC_KEY = "GGet_1voJj-SXv2zC";
+    const EMAILJS_SERVICE_ID = "service_23x2dxs";
 
-    const ORDER_TEMPLATE_ID = "YOUR_ORDER_TEMPLATE_ID";
-    const CONTACT_TEMPLATE_ID = "YOUR_CONTACT_TEMPLATE_ID";
+    const ORDER_TEMPLATE_ID = "template_awcw3nl";
+    const CONTACT_TEMPLATE_ID = "template_u8i83gm";
 
     // Initialize EmailJS
     emailjs.init({
